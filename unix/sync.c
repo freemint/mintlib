@@ -30,6 +30,9 @@ __sync (void)
 	long res;
 
 	res = Sync ();
+	/* plain TOS has no Sync() */
+	if (res == -ENOSYS)
+		return 0;
 	if (res < 0)
 	{
 		__set_errno (-res);
