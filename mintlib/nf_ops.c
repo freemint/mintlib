@@ -260,7 +260,7 @@ static long __attribute__((noinline)) __CDECL _nf_call(long id, ...)
 static long _nf_detect_tos(void)
 {
 	register long ret __asm__ ("d0");
-	register const char *nf_version_id __asm__("a1") = NF_ID_VERSION;
+	register const char *nf_version_id = NF_ID_VERSION;
 	
 	__asm__ volatile(
 	"\tmove.l	%1,-(%%sp)\n"
@@ -288,7 +288,7 @@ static long _nf_detect_tos(void)
 	"\tnop\n"						/* flush pipelines (for 68040+) */
 	: "=g"(ret)  /* outputs */
 	: "g"(nf_version_id)		/* inputs  */
-	: __CLOBBER_RETURN("d0") "a0", "d1", "cc" AND_MEMORY
+	: __CLOBBER_RETURN("d0") "a0", "a1", "d1", "cc" AND_MEMORY
 	);
 	return ret;
 }
