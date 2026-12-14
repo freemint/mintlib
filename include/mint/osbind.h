@@ -95,14 +95,6 @@
  *	the args) to be created on the stack, but when we changed sp
  *	from under gccs feet, the offsets  to the temps ended up being wrong.
  *
- * 10/28/93 ++jrb
- *	relax the constraints on the inputs of trap_14_wwwwwww (only
- *	Rsconf maps to this)  to "g" from "r", as these many "r" 's
- *	give gcc 2.>3.X heartaches (understandably). note this is ok
- *	since these args will never be expressions, and we never
- *	have to constrain hard enough to force eval before we change
- *	sp from underneath gcc.
- *
  */
 
 #ifndef _MINT_OSBIND_H
@@ -801,8 +793,8 @@ __extension__								\
 		"movl	%1,%%sp@-\n\t"					\
                 "movw	%0,%%sp@-"					\
 	:					      /* outputs */	\
-	: "g"(n), "g"(_a), "g"(_b), "g"(_c), "g"(_d),			\
-	  "g"(_e), "g"(_f), "g"(_g), "g"(_h), "g"(_i) /* inputs  */	\
+	: "g"(n), "r"(_a), "r"(_b), "r"(_c), "r"(_d),			\
+	  "r"(_e), "r"(_f), "r"(_g), "r"(_h), "r"(_i) /* inputs  */	\
 	);								\
 	    								\
 	__asm__ volatile						\
@@ -840,8 +832,8 @@ __extension__								\
 		"trap	#14\n\t"					\
 		"lea	%%sp@(14),%%sp"					\
 	: "=r"(__retvalue)			/* outputs */		\
-	: "g"(n), "g"(_a),						\
-	  "g"(_b), "g"(_c), "g"(_d), "g"(_e), "g"(_f)	/* inputs  */	\
+	: "g"(n), "r"(_a),						\
+	  "r"(_b), "r"(_c), "r"(_d), "r"(_e), "r"(_f)	/* inputs  */	\
 	: __CLOBBER_RETURN("d0") "d1", "d2", "a0", "a1", "a2", "cc", "memory"			\
 	);								\
 	__retvalue;							\
