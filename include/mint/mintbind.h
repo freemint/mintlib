@@ -361,6 +361,50 @@ __extension__								\
 	__retvalue;							\
 })
 
+#define trap_1_wwwlllllll(n, a, b, c, d, e, f, g, h, i)			\
+__extension__								\
+({									\
+	register long __retvalue __asm__("d0");				\
+	short _a = (short)(a);						\
+	short _b = (short)(b);						\
+	long _c = (long)(c);						\
+	long _d = (long)(d);						\
+	long _e = (long)(e);						\
+	long _f = (long)(f);						\
+	long _g = (long)(g);						\
+	long _h = (long)(h);						\
+	long _i = (long)(i);						\
+	    								\
+	__asm__ volatile						\
+	(								\
+		"movl	%9,%%sp@-\n\t"					\
+		"movl	%8,%%sp@-\n\t"					\
+		"movl	%7,%%sp@-\n\t"					\
+		"movl	%6,%%sp@-\n\t"					\
+		"movl	%5,%%sp@-\n\t"					\
+		"movl	%4,%%sp@-\n\t"					\
+		"movl	%3,%%sp@-\n\t"					\
+		"movw	%2,%%sp@-\n\t"					\
+		"movw	%1,%%sp@-\n\t"					\
+		"movw	%0,%%sp@-"					\
+	:					/* outputs */		\
+	: "g"(n), "r"(_a), "r"(_b), "r"(_c), "r"(_d),			\
+	  "r"(_e), "r"(_f), "r"(_g), "r"(_h), "r"(_i)	/* inputs  */	\
+	);								\
+	    								\
+	__asm__ volatile						\
+	(								\
+		"trap	#1\n\t"						\
+		"lea	%%sp@(34),%%sp"					\
+	: "=r"(__retvalue)			/* outputs */		\
+	: 					/* inputs  */		\
+	: __CLOBBER_RETURN("d0") "d1", "d2", "a0", "a1", "a2", "cc"    /* clobbered regs */	\
+	  AND_MEMORY							\
+	);								\
+									\
+	__retvalue;							\
+})
+
 #define trap_1_w_noclobber(n)							\
 __extension__								\
 ({									\
