@@ -70,7 +70,7 @@
 #endif
 
 #if __GNUC_PREREQ(2, 5)
-#define __NORETURN __attribute__ ((noreturn))
+#define __NORETURN __attribute__ ((__noreturn__))
 #define __EXITING void
 #else
 #define __EXITING volatile void
