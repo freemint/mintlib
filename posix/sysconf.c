@@ -47,6 +47,9 @@ __sysconf (int var)
 		return CLOCKS_PER_SEC;
 	case _SC_PAGE_SIZE:
 		return getpagesize();
+	case _SC_NPROCESSORS_CONF:
+	case _SC_NPROCESSORS_ONLN:
+		return 1;
 	default:
 		return -1;
 	}
