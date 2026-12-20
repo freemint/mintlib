@@ -401,8 +401,8 @@ extern __inline __attribute__((__gnu_inline__)) int strcmp(const char *s1, const
 #endif
 
 
-extern __inline __attribute__((__gnu_inline__)) char *__inline_strcpy(char *dest, const char *src);
-extern __inline __attribute__((__gnu_inline__)) char *__inline_strcpy(char *dest, const char *src)
+#ifdef __OPTIMIZE__
+extern __inline __attribute__((__gnu_inline__)) char *strcpy(char *dest, const char *src)
 {
 	char *dscan = dest;
 
@@ -415,8 +415,6 @@ extern __inline __attribute__((__gnu_inline__)) char *__inline_strcpy(char *dest
 	: "cc" AND_MEMORY);
 	return dest;
 }
-#ifdef __OPTIMIZE__
-#define strcpy(dest, src) (__builtin_constant_p(src) && strlen(src) < 2 ? __builtin_strcpy(dest, src) : __inline_strcpy(dest, src))
 #endif
 
 __END_DECLS
